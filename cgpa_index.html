@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Professional CGPA Calculator - 8 Semesters</title>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- jsPDF AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="cgpa_styles.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <h1>CGPA Calculator</h1>
+
+    <button
+      class="theme-toggle"
+      onclick="toggleTheme()"
+      aria-label="Toggle dark mode">
+      🌙
+    </button>
+
+  </div>
+
+
+  <div class="container">
+
+    <p class="subtitle">
+      Enter Details → Add up to 8 Semesters → Get CGPA + Download PDF
+    </p>
+
+
+    <!-- ================= STEP 1 ================= -->
+
+    <div class="step active" id="step1">
+
+      <h3>Step 1: Student Details</h3>
+
+      <div class="student-details">
+
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+
+          <input
+            type="text"
+            id="studentName"
+            placeholder="e.g. Ali Khan">
+        </div>
+
+
+        <div class="form-group">
+          <label for="rollNo">Roll No / ID</label>
+
+          <input
+            type="text"
+            id="rollNo"
+            placeholder="e.g. CSC-24F-101">
+        </div>
+
+
+        <div class="form-group">
+          <label for="university">University</label>
+
+          <input
+            type="text"
+            id="university"
+            placeholder="e.g. NUST">
+        </div>
+
+
+        <div class="form-group">
+          <label for="department">Department</label>
+
+          <input
+            type="text"
+            id="department"
+            placeholder="e.g. Computer Science">
+        </div>
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn btn-primary"
+          onclick="goToStep(2)">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= STEP 2 ================= -->
+
+    <div class="step" id="step2">
+
+      <h3>Step 2: Add Semesters & Subjects</h3>
+
+      <div id="semestersContainer">
+
+        <div class="empty-message">
+          No semesters added yet.
+          <br>
+          Click <b>+ Add New Semester</b> to begin.
+        </div>
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn btn-primary"
+          onclick="openSemesterModal()">
+          + Add New Semester
+        </button>
+
+
+        <button
+          class="btn btn-secondary"
+          onclick="goToStep(1)">
+          ← Back
+        </button>
+
+
+        <button
+          class="btn btn-success"
+          onclick="calculateCGPA()">
+          Calculate CGPA
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= STEP 3 ================= -->
+
+    <div class="step" id="step3">
+
+      <div class="result-card">
+
+        <div class="result-details">
+
+          <p>
+            <b>Student Name:</b>
+            <span id="resName">-</span>
+          </p>
+
+          <p>
+            <b>Roll No:</b>
+            <span id="resRoll">-</span>
+          </p>
+
+          <p>
+            <b>University:</b>
+            <span id="resUni">-</span>
+          </p>
+
+          <p>
+            <b>Department:</b>
+            <span id="resDept">-</span>
+          </p>
+
+        </div>
+
+
+        <p>
+          Total Credit Hours:
+          <b id="resTotalCredits">0</b>
+        </p>
+
+
+        <h2>
+          CGPA:
+          <span id="resCGPA">0.00</span>
+          / 4.00
+        </h2>
+
+
+        <div
+          class="summary-grid"
+          id="semesterSummary">
+        </div>
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn btn-secondary"
+          onclick="goToStep(2)">
+          ← Back
+        </button>
+
+
+        <button
+          class="btn btn-success"
+          onclick="generatePDF()">
+          📄 Download Full PDF
+        </button>
+
+
+        <button
+          class="btn btn-primary"
+          onclick="resetAll()">
+          New Calculation
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= SEMESTER MODAL ================= -->
+
+  <div
+    class="modal-overlay"
+    id="semesterModal">
+
+    <div class="modal">
+
+      <h3>Add New Semester</h3>
+
+
+      <div class="form-group">
+
+        <label for="modalSemName">
+          Semester Name
+        </label>
+
+        <input
+          type="text"
+          id="modalSemName"
+          placeholder="e.g. Spring 2026">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="modalNumSubjects">
+          Number of Subjects
+        </label>
+
+        <input
+          type="number"
+          id="modalNumSubjects"
+          placeholder="e.g. 5"
+          min="1"
+          max="15">
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn btn-secondary"
+          onclick="closeModal()">
+          Cancel
+        </button>
+
+
+        <button
+          class="btn btn-primary"
+          onclick="submitSemester()">
+          Add
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Custom JavaScript -->
+  <script src="cgpa_script.js"></script>
+
+</body>
+</html>
