@@ -13,8 +13,8 @@ Calculate SGPA for each semester and final CGPA. Also download result as PDF.
 - **No Backend**: 100% client side
 
 ## 🛠️ Tech Stack
-- **HTML5**
-- **CSS3** 
+- **HTML**
+- **CSS** 
 - **JavaScript**
 - **jsPDF** - for PDF Export
 
@@ -26,3 +26,8 @@ Calculate SGPA for each semester and final CGPA. Also download result as PDF.
 5. Click `Download PDF` to save your report
 
 ## 📂 Project Structure
+CGPA-Calculator/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
