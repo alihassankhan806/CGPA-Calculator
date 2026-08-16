@@ -1,23 +1,28 @@
 # CGPA Calculator
 
-A simple, responsive CGPA Calculator made with HTML, CSS, and JavaScript.  
-Calculate your SGPA and CGPA easily by adding subjects with credit hours and grades.
+A responsive Multiple Semester CGPA Calculator made with HTML, CSS, and JavaScript.  
+Calculate SGPA for each semester and final CGPA. Also download result as PDF.
 
 ## 🚀 Features
-- Add multiple subjects with Credit Hours and Grades
-- Auto calculate SGPA and CGPA
-- Mobile responsive design
-- No backend required - runs directly in browser
-- Clean and simple UI
+- **Multiple Semesters**: Add unlimited semesters
+- **Per Semester GPA**: Calculate SGPA for each semester separately
+- **Overall CGPA**: Auto calculate final CGPA from all semesters
+- **Add/Delete Subjects**: Manage subjects with Credit Hours and Grades
+- **Download PDF**: Export full result as PDF with one click
+- **Mobile Responsive**: Works on phone and laptop
+- **No Backend**: 100% client side
 
 ## 🛠️ Tech Stack
-- **HTML**
-- **CSS**
+- **HTML5**
+- **CSS3** 
 - **JavaScript**
+- **jsPDF** - for PDF Export
 
 ## 📖 How to Use
-1. Enter Subject Name, Credit Hours, and Grade
-2. Click on `Add Subject` button
-3. Click `Calculate CGPA` to get your result
+1. Click `Add Semester` to create a new semester
+2. Add subjects with Credit Hours and Grade
+3. Click `Calculate SGPA` to get semester GPA
+4. Click `Calculate Final CGPA` for overall result
+5. Click `Download PDF` to save your report
 
 ## 📂 Project Structure
