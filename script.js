@@ -45,7 +45,7 @@ const gradeScale = [
 
   {
     min: 68,
-    gp: 2.67,
+    gp: 2.66,
     grade: "B-"
   },
 
